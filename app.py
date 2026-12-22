@@ -1,11 +1,15 @@
 import pandas as pd
 import streamlit as st
-from scapy.all import rdpcap, TCP, UDP, ICMP
+from scapy.all import rdpcap, IP
 
 def protocol(packet):
-    for layer in (ICMP, TCP, UDP):
-        if packet.haslayer(layer):
-            return layer.__name__
+    if packet.haslayer(IP):
+        if packet[IP].proto == 1:
+            return "ICMP"
+        elif packet[IP].proto == 6:
+            return "TCP"
+        elif packet[IP].proto == 17:
+            return "UDP"
     return "Other"
 
 st.title("Network Traffic Analyser")
