@@ -6,10 +6,17 @@ A python app that analyses network packets, with the aim of identifying potentia
 - classify IPv4 packets as TCP, UDP or ICMP, including fragments
 - chart the protocol counts
 - show the top source IP addresses
+- warn about possible port scans (one IP trying more than 20 TCP ports)
+
+## Testing
+- run 'python make_test.py' to create a sample capture containing a port scan, then upload 'scan_test.pcap' to the app
+
+## Limitations
+- only analyses IPv4
+- a busy server replying to many connections can trigger a false port warning
 
 ## Planned
 - traffic over time
-- port scan detection
 - IPv6 support
 
 ## How to run
